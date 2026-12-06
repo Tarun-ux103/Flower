@@ -4,6 +4,7 @@ from flask import Flask, abort, render_template, send_file
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent
+PUBLIC_ROOT = PROJECT_ROOT / "public"
 app = Flask(__name__)
 
 
@@ -14,15 +15,15 @@ def index():
 
 @app.get("/flower.png")
 def flower_image():
-    image_path = PROJECT_ROOT / "realistic_rose.png"
+    image_path = PUBLIC_ROOT / "flower.png"
     if not image_path.is_file():
-        abort(404, description="Render the rose scene to create realistic_rose.png.")
+        abort(404, description="Run prepare_rose.py to create public/flower.png.")
     return send_file(image_path, mimetype="image/png", conditional=True)
 
 
 @app.get("/rose.blend")
 def blender_scene():
-    scene_path = PROJECT_ROOT / "Rose.blend"
+    scene_path = PUBLIC_ROOT / "rose.blend"
     if not scene_path.is_file():
         abort(404, description="Rose.blend is not available.")
     return send_file(scene_path, as_attachment=True, download_name="Rose.blend")
@@ -30,9 +31,9 @@ def blender_scene():
 
 @app.get("/rose.glb")
 def glb_model():
-    model_path = PROJECT_ROOT / "realistic_rose.glb"
+    model_path = PUBLIC_ROOT / "rose.glb"
     if not model_path.is_file():
-        abort(404, description="Run realistic_rose.py to export the interactive 3D model.")
+        abort(404, description="Run prepare_rose.py to create public/rose.glb.")
     return send_file(model_path, mimetype="model/gltf-binary", conditional=True)
 
 

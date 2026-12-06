@@ -1,11 +1,13 @@
 from pathlib import Path
 
 import bpy
+import shutil
 from mathutils import Vector
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent
 SOURCE_BLEND = PROJECT_ROOT / "Rose.blend"
+PUBLIC_ROOT = PROJECT_ROOT / "public"
 TEXTURE_DIRS = (
     PROJECT_ROOT / "rose-flower-realistic-high-poly" / "textures",
     Path.home() / "Downloads" / "rose-flower-realistic-high-poly" / "textures",
@@ -61,6 +63,7 @@ def prepare_rose():
     if not SOURCE_BLEND.is_file():
         raise FileNotFoundError("Put Rose.blend next to this script before running it.")
 
+    PUBLIC_ROOT.mkdir(exist_ok=True)
     bpy.ops.wm.open_mainfile(filepath=str(SOURCE_BLEND))
     restore_missing_textures()
     scene = bpy.context.scene
@@ -117,7 +120,7 @@ def prepare_rose():
     scene.render.resolution_y = 1250
     scene.render.resolution_percentage = 100
     scene.render.image_settings.file_format = "PNG"
-    scene.render.filepath = str(PROJECT_ROOT / "realistic_rose.png")
+    scene.render.filepath = str(PUBLIC_ROOT / "flower.png")
     scene.render.film_transparent = False
     scene.view_settings.view_transform = "AgX"
     scene.camera.data.lens = 55
@@ -128,10 +131,11 @@ def prepare_rose():
         obj.select_set(True)
     bpy.context.view_layer.objects.active = rose_objects[0]
     bpy.ops.export_scene.gltf(
-        filepath=str(PROJECT_ROOT / "realistic_rose.glb"),
+        filepath=str(PUBLIC_ROOT / "rose.glb"),
         export_format="GLB",
         use_selection=True,
     )
+    shutil.copy2(SOURCE_BLEND, PUBLIC_ROOT / "rose.blend")
     print("Prepared web assets from {}".format(SOURCE_BLEND.name))
 
 
