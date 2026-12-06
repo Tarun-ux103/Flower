@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121a15">
+  <meta name="description" content="A rose and a small note, given with love.">
+  <title>A Rose for You</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Italiana&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v='6') }}">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="{{ url_for('static', filename='viewer.js', v='13') }}"></script>
+  <script defer src="{{ url_for('static', filename='gift.js', v='2') }}"></script>
+</head>
+<body>
+  <div class="page-frame">
+    <main>
+      <section class="hero" aria-labelledby="flower-title">
+        <div class="introduction">
+          <div class="title-block">
+            <p class="eyebrow">WITH LOVE</p>
+            <h1 id="flower-title">A rose<br><em>for you.</em></h1>
+          </div>
+          <div class="gift-details">
+            <div class="gift-fields">
+              <div class="recipient-row">
+                <label for="recipient-name">To</label>
+                <input id="recipient-name" name="recipient" type="text" maxlength="32" placeholder="Someone special" autocomplete="name">
+              </div>
+              <div class="gift-note">
+                <p class="gift-note-copy">I hope this rose reminds you that you are loved, today and always.</p>
+              </div>
+            </div>
+            <div class="actions">
+              <button class="button button-primary" id="copy-gift-link" type="button">Copy gift link <span aria-hidden="true">↗</span></button>
+              <a class="button button-quiet" href="{{ url_for('blender_scene') }}">Download the rose <span aria-hidden="true">↓</span></a>
+            </div>
+            <p class="share-status" id="share-status" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <figure class="portrait">
+          <div class="viewer-shell" id="rose-viewer">
+            <img class="viewer-fallback" src="{{ url_for('flower_image') }}" alt="Studio render of the supplied pink rose model, with textured petals, stem, and leaves" fetchpriority="high">
+            <canvas id="rose-canvas" aria-label="Interactive three-dimensional rose model" role="img"></canvas>
+            <p class="viewer-status" id="viewer-status" role="status" aria-live="polite">Loading 3D model</p>
+            <div class="viewer-controls" aria-label="3D viewer controls">
+              <button class="viewer-button" id="rotate-toggle" type="button" aria-label="Pause rose rotation" title="Pause rotation" aria-pressed="true">Ⅱ</button>
+              <button class="viewer-button viewer-reset" id="reset-view" type="button" title="Reset view" aria-label="Reset view">↺</button>
+            </div>
+          </div>
+        </figure>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
