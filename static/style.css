@@ -190,7 +190,7 @@ h1 em {
 .recipient-row input {
   width: 100%;
   min-width: 0;
-  padding: 8px 0;
+  padding: 5px 0 7px;
   border: 0;
   border-bottom: 1px solid var(--line);
   border-radius: 0;
@@ -198,16 +198,20 @@ h1 em {
   color: var(--paper);
   background: transparent;
   font: inherit;
-  font-size: 13px;
+  font-family: "Italiana", "Bodoni 72", Didot, "Times New Roman", serif;
+  font-size: 20px;
+  line-height: 1.15;
 }
 
 .recipient-row input::placeholder {
   color: var(--muted);
+  font-family: "DM Sans", "Avenir Next", "Gill Sans", sans-serif;
+  font-size: 12px;
   opacity: 0.8;
 }
 
 .recipient-row input:focus-visible {
-  border-bottom-color: var(--gold);
+  border-bottom-color: var(--coral);
   outline: 0;
 }
 
@@ -266,6 +270,76 @@ h1 em {
 
 .button-quiet {
   color: var(--forest);
+}
+
+.download-picker {
+  position: relative;
+}
+
+.download-trigger {
+  padding-inline: 2px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.download-trigger::-webkit-details-marker {
+  display: none;
+}
+
+.download-options {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 8px);
+  right: 0;
+  display: grid;
+  min-width: 190px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  background: var(--rose-paper);
+  box-shadow: 0 12px 32px rgba(73, 34, 41, 0.18);
+}
+
+.download-options a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 40px;
+  padding-inline: 10px;
+  color: var(--paper);
+  font-size: 11px;
+  text-decoration: none;
+}
+
+.download-options a:hover,
+.download-options a:focus-visible {
+  background: #e7d2ce;
+}
+
+.download-options small {
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.button-icon {
+  width: 38px;
+  height: 38px;
+  min-height: 38px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--forest);
+  font-size: 18px;
+}
+
+.button-icon span {
+  padding: 0;
+  color: inherit;
+}
+
+.button-icon:hover {
+  color: #fff7f2;
+  background: var(--stage-dark);
 }
 
 .button-quiet:hover,

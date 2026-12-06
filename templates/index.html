@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Italiana&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v='6') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v='9') }}">
   <script type="importmap">
     {
       "imports": {
@@ -42,7 +42,13 @@
             </div>
             <div class="actions">
               <button class="button button-primary" id="copy-gift-link" type="button">Copy gift link <span aria-hidden="true">↗</span></button>
-              <a class="button button-quiet" href="{{ url_for('blender_scene') }}">Download the rose <span aria-hidden="true">↓</span></a>
+              <details class="download-picker">
+                <summary class="button button-quiet download-trigger">Download <span aria-hidden="true">↓</span></summary>
+                <div class="download-options">
+                  <a href="{{ url_for('flower_image') }}" download="rose.png"><span>Image</span><small>PNG</small></a>
+                  <a href="{{ url_for('blender_scene') }}"><span>Blender file</span><small>BLEND</small></a>
+                </div>
+              </details>
             </div>
             <p class="share-status" id="share-status" aria-live="polite"></p>
           </div>
